@@ -2,7 +2,7 @@
 
 **Sends each support ticket to the right queue, and hands the unclear ones to a person.**
 
-![OpsPilot: 3,563 test tickets as dots. 1,896 sure and right, 336 sure but wrong, 1,331 unsure and passed to a person](docs/cover.svg)
+![OpsPilot: 3,563 test tickets as dots. 1,893 routed right, 334 routed wrong, 1,336 sent to a person](docs/cover.svg)
 
 [Model on Hugging Face](https://huggingface.co/shubhamjoshipro/opspilot-routing-modernbert-base-clean-v1) · [How the routing works](#what-the-routing-layer-actually-does) · [Known limitations](#known-limitations) · [Run it](#running-it)
 
