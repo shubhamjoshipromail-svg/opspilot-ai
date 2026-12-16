@@ -1,12 +1,16 @@
 # OpsPilot
 
-**Confidence-gated ticket routing.** A transformer classifier assigns support
-tickets to operational queues, and a rules layer decides which predictions are
-trustworthy enough to act on and which go to a human.
+**Sends each support ticket to the right queue, and hands the unclear ones to a person.**
 
-Built on 23,747 labeled tickets with fixed splits, leakage controls, per-class
-error analysis, and a benchmark against three model families — including a
-zero-shot decision model that lost.
+![OpsPilot: 3,563 test tickets as dots. 1,896 sure and right, 336 sure but wrong, 1,331 unsure and passed to a person](docs/cover.svg)
+
+[Model on Hugging Face](https://huggingface.co/shubhamjoshipro/opspilot-routing-modernbert-base-clean-v1) · [How the routing works](#what-the-routing-layer-actually-does) · [Known limitations](#known-limitations) · [Run it](#running-it)
+
+- **74.0% accurate** on 3,563 tickets the model had never seen. Always picking the biggest queue gets 59.5%.
+- **At a 0.80 confidence cutoff** it routes 62.5% of tickets on its own and gets 85.0% of those right. The rest go to a person.
+- **The labels mattered as much as the model.** Accuracy stalled at 52.3% with ten overlapping categories. Merging them into seven real queues helped most, partly because that is an easier problem.
+
+The classifier is a fine-tuned ModernBERT, trained on public tickets. Plain rules sit on top of it: a ticket that mentions a lawsuit goes to a person however sure the model is.
 
 ---
 
